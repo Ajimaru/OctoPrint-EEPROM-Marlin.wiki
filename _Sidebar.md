@@ -1,0 +1,30 @@
+## Guides
+
+- [Configuration](Configuration)
+  - [Settings](Configuration#settings)
+  - [Permissions](Configuration#permissions)
+  - [Requirements](Configuration#requirements)
+- [User Guide](User-Guide)
+  - [How it works](User-Guide#how-it-works)
+  - [The editor](User-Guide#the-editor)
+  - [Firmware Info](User-Guide#firmware-info)
+  - [Backups](User-Guide#backups)
+  - [Troubleshooting](User-Guide#troubleshooting)
+- [Development Guide](Development-Guide)
+  - [Setup](Development-Guide#setup)
+  - [Project layout](Development-Guide#project-layout)
+  - [Architecture](Development-Guide#architecture)
+  - [API](Development-Guide#api)
+  - [Releases](Development-Guide#releases)
+  - [Documentation and wiki sync](Development-Guide#documentation-and-wiki-sync)
+- [Code Reference](Code-Reference)
+
+## Project
+
+- [Home](Home)
+- [Repository](https://github.com/Ajimaru/OctoPrint-EEPROM-Marlin)
+- [Releases](https://github.com/Ajimaru/OctoPrint-EEPROM-Marlin/releases)
+- [Issues](https://github.com/Ajimaru/OctoPrint-EEPROM-Marlin/issues)
+- [Discussions](https://github.com/Ajimaru/OctoPrint-EEPROM-Marlin/discussions)
+- [Security policy](https://github.com/Ajimaru/OctoPrint-EEPROM-Marlin/blob/master/SECURITY.md)
+- [License](https://github.com/Ajimaru/OctoPrint-EEPROM-Marlin/blob/master/LICENSE.txt)
