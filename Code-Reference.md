@@ -1,7 +1,7 @@
 # Code Reference
 
 > [!NOTE]
-> Generated from the Python docstrings and JSDoc comments at commit [`df048e2`](https://github.com/Ajimaru/OctoPrint-EEPROM-Marlin/commit/df048e2b332cdfc2d96e8c51f0fac1cadf253099)
+> Generated from the Python docstrings and JSDoc comments at commit [`c47381a`](https://github.com/Ajimaru/OctoPrint-EEPROM-Marlin/commit/c47381aa07c5c4e45782d571c67b7447c9662f1a)
 > on every wiki sync. Edit the source code, not this page.
 
 **Python:** [`octoprint_eeprom_marlin`](#octoprint_eeprom_marlin) · [`octoprint_eeprom_marlin.api`](#octoprint_eeprom_marlinapi) · [`octoprint_eeprom_marlin.backup`](#octoprint_eeprom_marlinbackup) · [`octoprint_eeprom_marlin.contributors`](#octoprint_eeprom_marlincontributors) · [`octoprint_eeprom_marlin.data`](#octoprint_eeprom_marlindata) · [`octoprint_eeprom_marlin.parser`](#octoprint_eeprom_marlinparser) · [`octoprint_eeprom_marlin.settings`](#octoprint_eeprom_marlinsettings) · [`octoprint_eeprom_marlin.util`](#octoprint_eeprom_marlinutil)
@@ -14,20 +14,16 @@
 
 #### class `EEPROMMarlinPlugin`
 
-Bases: `octoprint.plugin.StartupPlugin`, `octoprint.plugin.AssetPlugin`, `octoprint.plugin.TemplatePlugin`, `octoprint.plugin.WizardPlugin`, `octoprint.plugin.SettingsPlugin`, `octoprint.plugin.SimpleApiPlugin`, `octoprint.plugin.BlueprintPlugin`
+Bases: `octoprint.plugin.StartupPlugin`, `octoprint.plugin.AssetPlugin`, `octoprint.plugin.TemplatePlugin`, `octoprint.plugin.SettingsPlugin`, `octoprint.plugin.SimpleApiPlugin`, `octoprint.plugin.BlueprintPlugin`
 
 <details>
-<summary>Methods (22)</summary>
+<summary>Methods (21)</summary>
 
 **`initialize()`**
 
 _No docstring._
 
 **`get_assets()`**
-
-_No docstring._
-
-**`is_wizard_required()`**
 
 _No docstring._
 
@@ -731,7 +727,7 @@ Comparator for `stableSort`: returns -1 when `a` sorts before `b`, 0 otherwise.
 - `a` (any): First value.
 - `b` (any): Second value.
 
-**Returns (number):** 1 or 0.
+**Returns (number):** 1, 0 or 1.
 
 **`stableSort(array, comparator)`**
 
