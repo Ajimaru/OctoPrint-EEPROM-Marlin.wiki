@@ -1,7 +1,7 @@
 # Code Reference
 
 > [!NOTE]
-> Generated from the Python docstrings and JSDoc comments at commit [`7edd1bc`](https://github.com/Ajimaru/OctoPrint-EEPROM-Marlin/commit/7edd1bca4a292ac879df15e3392ae80d70542c21)
+> Generated from the Python docstrings and JSDoc comments at commit [`df9d2e2`](https://github.com/Ajimaru/OctoPrint-EEPROM-Marlin/commit/df9d2e2e56bc71c3c0aaca7dbd4c02ebfa2b0150)
 > on every wiki sync. Edit the source code, not this page.
 
 **Python:** [`octoprint_eeprom_marlin`](#octoprint_eeprom_marlin) · [`octoprint_eeprom_marlin.api`](#octoprint_eeprom_marlinapi) · [`octoprint_eeprom_marlin.backup`](#octoprint_eeprom_marlinbackup) · [`octoprint_eeprom_marlin.contributors`](#octoprint_eeprom_marlincontributors) · [`octoprint_eeprom_marlin.data`](#octoprint_eeprom_marlindata) · [`octoprint_eeprom_marlin.parser`](#octoprint_eeprom_marlinparser) · [`octoprint_eeprom_marlin.settings`](#octoprint_eeprom_marlinsettings) · [`octoprint_eeprom_marlin.util`](#octoprint_eeprom_marlinutil)
