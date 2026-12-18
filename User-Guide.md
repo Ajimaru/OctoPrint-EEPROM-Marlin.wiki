@@ -31,7 +31,7 @@ G-code, followed by `M500` to store them permanently.
 
 ## The editor
 
-<img src="https://raw.githubusercontent.com/Ajimaru/OctoPrint-EEPROM-Marlin/159ab4f1047d0c27beaeeb11ec225a2017ac9312/assets/img/eeprom.png" width="588" alt="EEPROM editor showing the acceleration section">
+<img src="https://raw.githubusercontent.com/Ajimaru/OctoPrint-EEPROM-Marlin/7edd1bca4a292ac879df15e3392ae80d70542c21/assets/img/eeprom.png" width="588" alt="EEPROM editor showing the acceleration section">
 
 The sidebar lists the sections the firmware reported: Steps, Feedrate, Acceleration, Offsets,
 PID, Delta, Endstop, Material, Autolevel, Linear Advance and Advanced. Sections your firmware
@@ -49,7 +49,7 @@ connected printer.
 
 ## Firmware Info
 
-<img src="https://raw.githubusercontent.com/Ajimaru/OctoPrint-EEPROM-Marlin/159ab4f1047d0c27beaeeb11ec225a2017ac9312/assets/img/firmware-info.png" width="588" alt="Firmware Info page with name, protocol version and capabilities">
+<img src="https://raw.githubusercontent.com/Ajimaru/OctoPrint-EEPROM-Marlin/7edd1bca4a292ac879df15e3392ae80d70542c21/assets/img/firmware-info.png" width="588" alt="Firmware Info page with name, protocol version and capabilities">
 
 Shows the firmware name and version, the capabilities Marlin reported (with links to the
 documentation) and, with **M78** enabled, the printer statistics: number of prints, finished
@@ -57,7 +57,7 @@ and failed prints, total and longest print time and filament used.
 
 ## Backups
 
-<img src="https://raw.githubusercontent.com/Ajimaru/OctoPrint-EEPROM-Marlin/159ab4f1047d0c27beaeeb11ec225a2017ac9312/assets/img/backups.png" width="588" alt="Backup list with restore, delete and download buttons">
+<img src="https://raw.githubusercontent.com/Ajimaru/OctoPrint-EEPROM-Marlin/7edd1bca4a292ac879df15e3392ae80d70542c21/assets/img/backups.png" width="588" alt="Backup list with restore, delete and download buttons">
 
 Click **Backup** to switch to the backup list:
 
