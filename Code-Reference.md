@@ -1,7 +1,7 @@
 # Code Reference
 
 > [!NOTE]
-> Generated from the Python docstrings and JSDoc comments at commit [`df9d2e2`](https://github.com/Ajimaru/OctoPrint-EEPROM-Marlin/commit/df9d2e2e56bc71c3c0aaca7dbd4c02ebfa2b0150)
+> Generated from the Python docstrings and JSDoc comments at commit [`12ee8f9`](https://github.com/Ajimaru/OctoPrint-EEPROM-Marlin/commit/12ee8f9e28aece8878fd739f8eb6784e87c2e8f1)
 > on every wiki sync. Edit the source code, not this page.
 
 **Python:** [`octoprint_eeprom_marlin`](#octoprint_eeprom_marlin) · [`octoprint_eeprom_marlin.api`](#octoprint_eeprom_marlinapi) · [`octoprint_eeprom_marlin.backup`](#octoprint_eeprom_marlinbackup) · [`octoprint_eeprom_marlin.contributors`](#octoprint_eeprom_marlincontributors) · [`octoprint_eeprom_marlin.data`](#octoprint_eeprom_marlindata) · [`octoprint_eeprom_marlin.parser`](#octoprint_eeprom_marlinparser) · [`octoprint_eeprom_marlin.settings`](#octoprint_eeprom_marlinsettings) · [`octoprint_eeprom_marlin.util`](#octoprint_eeprom_marlinutil)
@@ -167,11 +167,9 @@ creating backups, reading backups, validating and more
 
 **`get_backups(quick=True, scan=False)`**
 
-Find all backups registered in the system
-if reload is true, scans folder & regenerates metadata - this could be a performance hit
-otherwise checks metadata file on disk, doesn't scan folder
-
-**Returns:** list: list of backup names
+Find all backups registered in the system if reload is true, scans folder &
+regenerates metadata - this could be a performance hit otherwise checks metadata
+file on disk, doesn't scan folder :return: list: list of backup names
 
 **`create_backup(name, data, backup_time=None)`**
 
@@ -205,9 +203,8 @@ _No docstring._
 
 **`validate_backup(name)`**
 
-This does some basic checking that required items such as name, date & version exist
-
-**Returns:** bool: if the backup is valid
+This does some basic checking that required items such as name, date & version
+exist :return: bool: if the backup is valid
 
 **`test_backup_path()`**
 
