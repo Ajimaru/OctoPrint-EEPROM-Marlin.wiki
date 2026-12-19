@@ -5,7 +5,7 @@
 The settings are under **OctoPrint Settings → Marlin EEPROM Editor**. They take effect the next
 time the EEPROM is loaded.
 
-<img src="https://raw.githubusercontent.com/Ajimaru/OctoPrint-EEPROM-Marlin/12ee8f9e28aece8878fd739f8eb6784e87c2e8f1/assets/img/settings.png" width="640" alt="Marlin EEPROM Editor settings">
+<img src="https://raw.githubusercontent.com/Ajimaru/OctoPrint-EEPROM-Marlin/71543de36d90c154621bec28c376f06173742a1e/assets/img/settings.png" width="640" alt="Marlin EEPROM Editor settings">
 
 ## Settings
 

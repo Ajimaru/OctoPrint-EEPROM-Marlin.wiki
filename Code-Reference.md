@@ -1,7 +1,7 @@
 # Code Reference
 
 > [!NOTE]
-> Generated from the Python docstrings and JSDoc comments at commit [`12ee8f9`](https://github.com/Ajimaru/OctoPrint-EEPROM-Marlin/commit/12ee8f9e28aece8878fd739f8eb6784e87c2e8f1)
+> Generated from the Python docstrings and JSDoc comments at commit [`71543de`](https://github.com/Ajimaru/OctoPrint-EEPROM-Marlin/commit/71543de36d90c154621bec28c376f06173742a1e)
 > on every wiki sync. Edit the source code, not this page.
 
 **Python:** [`octoprint_eeprom_marlin`](#octoprint_eeprom_marlin) · [`octoprint_eeprom_marlin.api`](#octoprint_eeprom_marlinapi) · [`octoprint_eeprom_marlin.backup`](#octoprint_eeprom_marlinbackup) · [`octoprint_eeprom_marlin.contributors`](#octoprint_eeprom_marlincontributors) · [`octoprint_eeprom_marlin.data`](#octoprint_eeprom_marlindata) · [`octoprint_eeprom_marlin.parser`](#octoprint_eeprom_marlinparser) · [`octoprint_eeprom_marlin.settings`](#octoprint_eeprom_marlinsettings) · [`octoprint_eeprom_marlin.util`](#octoprint_eeprom_marlinutil)
@@ -12,143 +12,189 @@
 
 ### `octoprint_eeprom_marlin`
 
+OctoPrint-EEPROM-Marlin: read, edit, back up and restore the Marlin EEPROM.
+
 #### class `EEPROMMarlinPlugin`
 
 Bases: `octoprint.plugin.StartupPlugin`, `octoprint.plugin.AssetPlugin`, `octoprint.plugin.TemplatePlugin`, `octoprint.plugin.SettingsPlugin`, `octoprint.plugin.SimpleApiPlugin`, `octoprint.plugin.BlueprintPlugin`
+
+OctoPrint plugin that provides the EEPROM editor tab for Marlin printers.
 
 <details>
 <summary>Methods (21)</summary>
 
 **`initialize()`**
 
-_No docstring._
+Create the parser, data containers, API and backup handler after injection.
 
 **`get_assets()`**
 
-_No docstring._
+Return the plugin's JavaScript and CSS assets for the running OctoPrint
+version.
 
 **`get_template_configs()`**
 
-_No docstring._
+Register the EEPROM editor tab template.
 
 **`get_template_vars()`**
 
-_No docstring._
+Expose version, data structure and contributors to the templates.
 
 **`is_template_autoescaped()`**
 
-_No docstring._
+Enable autoescaping for the plugin's templates.
 
 **`get_settings_defaults()`**
 
-_No docstring._
+Return the default plugin settings.
 
 **`get_api_commands()`**
 
-_No docstring._
+Return the simple API commands; delegates to ``API``.
 
 **`on_api_command(command, data)`**
 
-_No docstring._
+Handle a simple API command; delegates to ``API``.
 
 **`on_api_get(request)`**
 
-_No docstring._
+Handle a simple API GET request; delegates to ``API``.
 
 **`is_api_adminonly()`**
 
-_No docstring._
+Allow non-admin users; the API checks the plugin's own permissions.
 
 **`is_api_protected()`**
 
-_No docstring._
+Restrict the simple API to logged-in users.
 
 **`download_backup(name)`**
 
 Route: `GET /download/<name>`
 
-_No docstring._
+Download a backup as JSON file.
+
+**Parameters**
+
+- `name`: Backup name.
+
+**Returns:** The backup as attachment, or 404 if it does not exist.
 
 **`is_blueprint_csrf_protected()`**
 
-_No docstring._
+Enable CSRF protection for the blueprint routes.
 
 **`send_message(type, data)`**
 
-_No docstring._
+Send a typed message to the plugin's frontend.
+
+**Parameters**
+
+- `type`: Message type.
+- `data`: Message payload.
 
 **`comm_protocol_firmware_info(comm, name, fw_data, *args, **kwargs)`**
 
-_No docstring._
+Firmware info hook: detect Marlin and load the EEPROM when it is first seen.
 
 **`comm_protocol_firmware_cap(comm, cap, enabled, already_defined, *args, **kwargs)`**
 
-_No docstring._
+Firmware capability hook: store the reported capabilities.
 
 **`comm_protocol_gcode_sending(comm, phase, cmd, cmd_type, gcode, subcode=None, tags=None, *args, **kwargs)`**
 
-_No docstring._
+G-code sending hook: start collecting data on M501/M503 and stats on M78.
 
 **`comm_protocol_gcode_received(comm, line, *args, **kwargs)`**
 
-_No docstring._
+G-code received hook: parse EEPROM and stats lines and send them on ``ok``.
+
+**Returns:** The unchanged line.
 
 **`comm_protocol_atcommand_sending(comm, phase, cmd, params, tags=None, *args, **kwargs)`**
 
-_No docstring._
+@-command hook: ``@EEPROM_DEBUG`` and ``@EEPROM_STATS_DEBUG`` start
+collecting.
 
 **`get_additional_permissions(*args, **kwargs)`**
 
-_No docstring._
+Register the read and edit permissions of the EEPROM editor.
 
 **`get_update_information()`**
 
-_No docstring._
+Provide the softwareupdate check configuration for this plugin.
 
 </details>
 
 ### `octoprint_eeprom_marlin.api`
 
+Simple API of the EEPROM editor: load, save, reset, backups and restore.
+
 #### class `API`
+
+Handle the plugin's simple API commands and GET requests.
 
 <details>
 <summary>Methods (9)</summary>
 
 _staticmethod_ **`get_api_commands()`**
 
-_No docstring._
+Return the simple API commands and their required parameters.
 
 **`on_api_command(command, data)`**
 
-_No docstring._
+Run a simple API command after checking the read or edit permission.
 
 **`on_api_get(request)`**
 
-_No docstring._
+Return EEPROM data, firmware info, stats and backups; requires read
+permission.
 
 **`save_eeprom_data(new_data)`**
 
-_No docstring._
+Store new EEPROM values; if the printer is ready, send changed commands and
+M500.
+
+**Parameters**
+
+- `new_data`: EEPROM data as list from the UI.
 
 **`reset_eeprom()`**
 
-_No docstring._
+Reset the EEPROM to firmware defaults, save and reload it, if the printer is
+ready.
 
 **`create_backup(name)`**
 
-_No docstring._
+Create a backup of the current EEPROM data.
+
+**Parameters**
+
+- `name`: Backup name; generated from the current time if empty.
 
 **`restore_backup(name)`**
 
-_No docstring._
+Send the values of a stored backup to the printer; 409 if it is not ready.
+
+**Parameters**
+
+- `name`: Backup name.
 
 **`delete_backup(name)`**
 
-_No docstring._
+Delete a stored backup.
+
+**Parameters**
+
+- `name`: Backup name.
 
 **`upload_restore(backup_data)`**
 
-_No docstring._
+Validate an uploaded backup and send its values to the printer.
+
+**Parameters**
+
+- `backup_data`: Backup contents as uploaded.
 
 </details>
 
@@ -199,7 +245,15 @@ Validation MUST be done downstream by the parser
 
 **`delete_backup(name)`**
 
-_No docstring._
+Delete a backup file and its metadata entry.
+
+**Parameters**
+
+- `name`: Backup name.
+
+**Raises**
+
+- `BackupMissingError`: The backup file does not exist.
 
 **`validate_backup(name)`**
 
@@ -231,6 +285,8 @@ Creates a directory under path, relative to plugin data folder
 </details>
 
 #### class `MetaData`
+
+Index of the stored backups, saved as metadata file in the plugin folder.
 
 <details>
 <summary>Methods (5)</summary>
@@ -321,6 +377,8 @@ The backup name already exists!
 
 ### `octoprint_eeprom_marlin.contributors`
 
+Contributors to the plugin, listed in the plugin settings.
+
 #### Functions
 
 <details>
@@ -328,11 +386,13 @@ The backup name already exists!
 
 **`export_contributors()`**
 
-_No docstring._
+Return the contributor list with profile URLs for the templates.
 
 </details>
 
 ### `octoprint_eeprom_marlin.data`
+
+EEPROM data structure of Marlin and containers for EEPROM values and stats.
 
 #### class `FirmwareInfo`
 
@@ -343,15 +403,15 @@ Holds firmware info data
 
 **`additional_info_from_dict(data)`**
 
-_No docstring._
+Replace the additional firmware info with the given dict.
 
 **`add_capabilities(caps)`**
 
-_No docstring._
+Store reported firmware capabilities.
 
 **`to_dict()`**
 
-_No docstring._
+Return the firmware info as dict for the UI.
 
 </details>
 
@@ -364,15 +424,15 @@ Holding individual data entries
 
 **`params_from_dict(data)`**
 
-_No docstring._
+Store parameter values from a dict, creating missing parameters.
 
 **`params_to_dict()`**
 
-_No docstring._
+Return the parameter values as dict for the UI.
 
 **`generate_command()`**
 
-_No docstring._
+Return the G-code command that sets the stored parameter values.
 
 </details>
 
@@ -393,23 +453,27 @@ echo:  M913 T0 E19
 
 **`data_for_switch(switch)`**
 
-_No docstring._
+Return the data stored for a switch (axis or stepper index), or None.
 
 **`set_data_for_switch(switch, data)`**
 
-_No docstring._
+Store values for a switch such as an axis or stepper index.
+
+**Raises**
+
+- `ValueError`: The switch is unknown.
 
 **`set_data_no_switch(data)`**
 
-_No docstring._
+Store values that come without a switch.
 
 **`is_switch_valid(switch)`**
 
-_No docstring._
+Return whether the switch letter belongs to this command.
 
 **`params_to_dict()`**
 
-_No docstring._
+Return the values of all switches as dict for the UI.
 
 </details>
 
@@ -445,30 +509,32 @@ Parse data from dict into class
 
 **`from_parser(data)`**
 
-_No docstring._
+Store a parsed EEPROM line in the matching data container.
 
 **`to_dict()`**
 
-_No docstring._
+Return all EEPROM values as dict for the UI.
 
 **`to_list()`**
 
-_No docstring._
+Return all EEPROM values as list of name, command and params.
 
 </details>
 
 #### class `FirmwareStats`
+
+Print statistics reported by the firmware (M78).
 
 <details>
 <summary>Methods (2)</summary>
 
 **`update_stats(new_stats)`**
 
-_No docstring._
+Merge new statistics into the stored ones.
 
 **`get_stats()`**
 
-_No docstring._
+Return the stored statistics.
 
 </details>
 
@@ -483,13 +549,21 @@ Mark a field label for extraction; the templates translate it with _().
 
 **`find_name_from_command(command)`**
 
-_No docstring._
+Return the data structure key for a G-code command.
+
+**Raises**
+
+- `ValueError`: No entry uses the command.
 
 </details>
 
 ### `octoprint_eeprom_marlin.parser`
 
+Parse Marlin EEPROM and statistics responses from the printer.
+
 #### class `Parser`
+
+Parse printer responses into EEPROM data and statistics.
 
 <details>
 <summary>Methods (3)</summary>
@@ -514,11 +588,11 @@ to {"name": steps, "command": "M92", "params": {
 
 _staticmethod_ **`is_marlin(name)`**
 
-_No docstring._
+Return whether the firmware name identifies Marlin.
 
 _staticmethod_ **`parse_stats_line(line)`**
 
-_No docstring._
+Parse an M78 statistics line into a dict of values.
 
 </details>
 
@@ -528,6 +602,8 @@ Contains the default settings for the plugin, to extract them from the main plug
 
 ### `octoprint_eeprom_marlin.util`
 
+Helpers to build backup names and G-code commands from EEPROM data.
+
 #### Functions
 
 <details>
@@ -535,11 +611,13 @@ Contains the default settings for the plugin, to extract them from the main plug
 
 **`build_backup_name()`**
 
-_No docstring._
+Return a backup name with the current date and time.
 
 **`construct_command(data, name) -> list`**
 
-_No docstring._
+Build the G-code commands for one EEPROM entry.
+
+**Returns:** One command, or one per switch for switched entries.
 
 **`construct_command_switched(data, name) -> list`**
 
@@ -547,7 +625,7 @@ Returns a list of commands to send to the printer
 
 **`backup_json_to_list(eeprom_data)`**
 
-_No docstring._
+Convert backup EEPROM data from dict form to the list form used by the API.
 
 </details>
 
