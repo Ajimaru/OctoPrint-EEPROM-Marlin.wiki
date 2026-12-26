@@ -1,12 +1,12 @@
 # Code Reference
 
 > [!NOTE]
-> Generated from the Python docstrings and JSDoc comments at commit [`29f33c6`](https://github.com/Ajimaru/OctoPrint-EEPROM-Marlin/commit/29f33c69e3fc8dbc83bd7dc00ee59081e52fc8f6)
+> Generated from the Python docstrings and JSDoc comments at commit [`c760733`](https://github.com/Ajimaru/OctoPrint-EEPROM-Marlin/commit/c76073304881504546c67dae3f9215848b19b06d)
 > on every wiki sync. Edit the source code, not this page.
 
 **Python:** [`octoprint_eeprom_marlin`](#octoprint_eeprom_marlin) · [`octoprint_eeprom_marlin.api`](#octoprint_eeprom_marlinapi) · [`octoprint_eeprom_marlin.backup`](#octoprint_eeprom_marlinbackup) · [`octoprint_eeprom_marlin.contributors`](#octoprint_eeprom_marlincontributors) · [`octoprint_eeprom_marlin.data`](#octoprint_eeprom_marlindata) · [`octoprint_eeprom_marlin.parser`](#octoprint_eeprom_marlinparser) · [`octoprint_eeprom_marlin.settings`](#octoprint_eeprom_marlinsettings) · [`octoprint_eeprom_marlin.util`](#octoprint_eeprom_marlinutil)
 
-**JavaScript:** [`octoprint_eeprom_marlin/static/js/eeprom_marlin.js`](#octoprint_eeprom_marlinstaticjseeprom_marlinjs)
+**JavaScript:** [`octoprint_eeprom_marlin/static/js/eeprom_marlin.js`](#octoprint_eeprom_marlinstaticjseeprom_marlinjs) · [`octoprint_eeprom_marlin/static/js/settings_help.js`](#octoprint_eeprom_marlinstaticjssettings_helpjs)
 
 ## Python
 
@@ -826,5 +826,45 @@ Sort a copy of an array; ties keep their original order.
 - `cap` (string): Firmware capability name.
 
 **Returns (string):** Link to the Marlin documentation, or an empty string.
+
+</details>
+
+### `octoprint_eeprom_marlin/static/js/settings_help.js`
+
+"?" help icons in the settings. This file and css/settings_help.css are the same in
+all of Ajimaru's plugins except for the prefix, which keeps plugins with different
+versions of it from getting in each other's way. The icons come from the help()
+macro at the top of the settings template.
+
+<details>
+<summary>Members (4)</summary>
+
+**`getBubble()`**
+
+Return the bubble that shows the help text, creating it on first use. It sits in
+the body, so neither the dialog's scroll area nor a dimmed section affects it.
+
+**Returns (HTMLElement):** The bubble.
+
+**`placeBubble(icon)`**
+
+Place the bubble above an icon, or below it without enough room above, and keep it
+inside the window.
+
+**Parameters**
+
+- `icon` (HTMLElement): The icon whose help is shown.
+
+**`hideHelp()`**
+
+Hide the bubble.
+
+**`showHelp(icon)`**
+
+Show the help text of an icon.
+
+**Parameters**
+
+- `icon` (HTMLElement): The hovered, focused or tapped icon.
 
 </details>
